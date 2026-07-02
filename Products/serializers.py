@@ -1,5 +1,8 @@
+# products/serializers.py
+
 from rest_framework import serializers
 from .models import Category, Product, ProductImage
+
 
 class CategorySerializer(serializers.ModelSerializer):
     """
@@ -7,17 +10,17 @@ class CategorySerializer(serializers.ModelSerializer):
     product_count is a computed field — not stored in the DB,
     we calculate it on the fly.
     """
-
     product_count = serializers.SerializerMethodField()
-    
+
     class Meta:
         model = Category
         fields = ['id', 'name', 'slug', 'description', 'image', 'product_count']
         read_only_fields = ['slug']
-    
+
     def get_product_count(self, obj):
         return obj.products.filter(status='active').count()
 
+# products/serializers.py (continued)
 
 class ProductImageSerializer(serializers.ModelSerializer):
     class Meta:
